@@ -10,6 +10,8 @@
     <script src="js/db-config.js"></script>
     <script src="js/db-interface.js"></script>
     <script src="js/common.js"></script>
+    <script src="js/badgeCalculator.js"></script>
+    <script src="js/subscriptionManager.js"></script>
     <script src="js/scoreboard.js"></script>
     <style>
         /* Основные настройки страницы */
@@ -489,7 +491,7 @@
         }
 
         // Показываем/скрываем основное табло (по кнопке top - show & 1)
-        // Используем анимацию margin-top как в scoreboard.html
+        // Используем анимацию margin-top как в sb.html
         var $container = $('.scoreboard-container');
         if (showTop) {
             $container.stop().animate({"margin-top": 0}, 1000);

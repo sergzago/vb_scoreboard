@@ -10,6 +10,8 @@
     <script src="js/db-config.js"></script>
     <script src="js/db-interface.js"></script>
     <script src="js/common.js"></script>
+    <script src="js/badgeCalculator.js"></script>
+    <script src="js/subscriptionManager.js"></script>
     <script src="js/scoreboard.js"></script>
     <style>
         /* Основные настройки страницы */
@@ -735,7 +737,7 @@
         var showLabel = !!(scoreboard_data.show & 4);
         console.log('sb.html: updateScoreboard1Display, show=', scoreboard_data.show, 'showTop=', showTop, 'showBottom=', showBottom, 'showLabel=', showLabel);
 
-        // Показываем/скрываем верхний лейбл (анимация как в scoreboard.html)
+        // Показываем/скрываем верхний лейбл (анимация как в sb.html)
         var $label = $('.top_label');
         if (showLabel) {
             $label.stop().animate({"left": 50, "opacity": 1}, 1000);

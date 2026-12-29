@@ -14,7 +14,7 @@
     "no-console": "warn",
     "semi": ["error", "always"],
     "quotes": ["error", "double"],
-    "computed-property": "error",
+    
     "no-bitwise": "warn"
   }
 }
