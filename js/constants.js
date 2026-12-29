@@ -16,7 +16,10 @@ export const GAME_CONSTANTS = {
 
 // Сделать доступными из глобального скоупа для старых скриптов (scoreboard.js и др.)
 // Это выполняется после загрузки модуля, чтобы гарантировать, что GAME_CONSTANTS уже определён.
-if (typeof window !== "undefined") window.GAME_CONSTANTS = GAME_CONSTANTS;
+if (typeof window !== "undefined") {
+      window.GAME_CONSTANTS = GAME_CONSTANTS;
+      window.DEFAULT_SCOREBOARD_DATA = DEFAULT_SCOREBOARD_DATA;
+    }
 
 export const DEFAULT_SCOREBOARD_DATA = {
   show: 1,

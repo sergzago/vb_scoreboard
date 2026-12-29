@@ -3,8 +3,8 @@
 Кратко: это небольшой статический проект (HTML/CSS/JS) для вывода табло волейбола. Состояние синхронизируется в реальном времени через Google Firestore. Основная задача AI-агента — вносить аккуратные изменения в UI и логику синхронизации, не ломая имён полей в БД.
 
 - **Главные компоненты**
-  - Генератор URL (создаёт `game` id): [index.html](index.html) — UI для создания пары URL: `scoreboard.html?game=...` и `ctl.html?game=...`.
-  - Табло (показ, вставляется в OBS): [scoreboard.html](scoreboard.html) + [js/scoreboard.js](js/scoreboard.js)
+  - Генератор URL (создаёт `game` id): [index.html](index.html) — UI для создания пары URL: `sb.html?game=...` и `ctl.html?game=...`.
+  - Табло (показ, вставляется в OBS): [sb.html](sb.html) + [js/scoreboard.js](js/scoreboard.js)
   - Панель управления: [ctl.html](ctl.html) + [js/ctl.js](js/ctl.js)
   - Общая инициализация Firestore: [js/common.js](js/common.js)
 
@@ -35,7 +35,7 @@
   - Проект статический — запустите локальный сервер в корне проекта и откройте `index.html`:
     - Python: `python -m http.server 8000`
     - или: `npx http-server . -p 8000`
-  - Сгенерируйте `game` через [index.html](index.html) либо откройте `scoreboard.html?game=test`/`ctl.html?game=test`.
+  - Сгенерируйте `game` через [index.html](index.html) либо откройте `sb.html?game=test`/`ctl.html?game=test`.
   - Используйте DevTools для логов: `scoreboard.js` и `ctl.js` активно логируют состояние (`console.log(scoreboard_data)`).
 
 - **Правила внесения изменений (обязательные)**
@@ -44,7 +44,7 @@
   - Для визуальных изменений синхронизируйте CSS в `css/css.css` и `css/styles.css`.
 
 - **Примеры конкретных задач и где править**
-  - Добавить новое текстовое поле на табло: обновите `scoreboard.html` (DOM), добавьте рендер в `js/scoreboard.js` (чтение поля из `scoreboard_data`), и добавьте контрол в `ctl.html` + обработчик в `js/ctl.js` (вызов `update_db({ new_field: value })`).
+  - Добавить новое текстовое поле на табло: обновите `sb.html` (DOM), добавьте рендер в `js/scoreboard.js` (чтение поля из `scoreboard_data`), и добавьте контрол в `ctl.html` + обработчик в `js/ctl.js` (вызов `update_db({ new_field: value })`).
   - Новая фича с флагом видимости: храните бит в `show` или добавьте булево поле; если добавляете булевое поле — обновите оба клиента.
 
 Если нужно, переработаю или дополню этот файл примерами кода и списком всех полей с объяснениями. Напишите, какие части хотите уточнить.
